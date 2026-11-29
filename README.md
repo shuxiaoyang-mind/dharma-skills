@@ -50,3 +50,11 @@ npx skills add shuxiaoyang-mind/dharma-skills -g
 
 ## 个人扩展词库（可选）
 `dharma-transcript-proofread` 默认读取仓库内通用佛法词库；如需补充本道场/班级的讲师、道友人名或专有仪轨，可在本机新建 `~/.gemini/config/dharma-glossary-personal.md`，校对时会自动一并参考。
+
+---
+
+## 推荐配套安装（第三方开源）
+
+- **[BuddhismAI/buddhist-agent-skills](https://github.com/BuddhismAI/buddhist-agent-skills)**（MIT 协议）：面向宁玛派中观、唯识、如来藏、加行等佛学义理与原典语料检索的开源 Skill（`skills/buddhism`），与本套件的备课/讲课工作流高度互补。
+  - Antigravity / 通用一键安装：`npx skills add BuddhismAI/buddhist-agent-skills --skill buddhism -g -y`
+  - 或克隆后将 `skills/buddhism` 链接/复制到 `~/.gemini/config/skills/buddhism`（Codex 为 `~/.agents/skills/buddhism`）。
