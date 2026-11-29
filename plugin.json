@@ -1,11 +1,12 @@
 {
   "name": "dharma-skills",
-  "displayName": "佛法课程备课与带修套件",
-  "version": "1.0.0",
+  "displayName": "佛法课程备课、带修与伴读套件",
+  "version": "1.1.0",
   "repository": "https://github.com/shuxiaoyang-mind/dharma-skills",
   "homepage": "https://github.com/shuxiaoyang-mind/dharma-skills",
-  "description": "一套面向佛法教学与带修的 Agent Skills（主题备课、颂词逐句讲解、观修引导、PPT画面提示词、功课PDF排版、录音稿校对）。",
+  "description": "一套面向佛法教学、带修与个人法本伴读的 Agent Skills（佛法伴读、主题备课、颂词逐句讲解、观修引导、PPT画面提示词、功课PDF排版、录音稿校对）。",
   "suggestedPrompts": [
+    "帮我伴读一下这个文件夹里的法本",
     "帮我准备下一节主题型佛法课的逻辑与触动点",
     "帮我逐句梳理这几个颂词的科判与讲课框架",
     "帮我校对这份佛法课程的语音转文字稿"
