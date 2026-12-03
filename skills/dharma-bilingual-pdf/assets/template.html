@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{DOC_TITLE}}</title>
+<style>
+{{FONT_FACES}}
+
+  @page {
+    size: A4 portrait;
+    margin: {{MARGIN_Y}} {{MARGIN_X}} {{MARGIN_Y}} {{MARGIN_X}};
+    @top-left {
+      content: "{{RUNNING_TITLE}}";
+      font-family: "SHS-CN", "Source Han Serif CN", "Noto Serif CJK SC", serif;
+      font-size: 8.5pt;
+      color: #8f857b;
+      letter-spacing: 0.08em;
+      border-bottom: 0.45pt solid #e5ddd4;
+      padding-bottom: 4.5pt;
+      margin-bottom: 7.5pt;
+      vertical-align: bottom;
+    }
+    @top-center {
+      content: "";
+      border-bottom: 0.45pt solid #e5ddd4;
+      padding-bottom: 4.5pt;
+      margin-bottom: 7.5pt;
+      vertical-align: bottom;
+    }
+    @top-right {
+      content: "{{SUBTITLE}}";
+      font-family: "SHS-CN", "Source Han Serif CN", "Noto Serif CJK SC", serif;
+      font-size: 8.5pt;
+      color: #8f857b;
+      letter-spacing: 0.22em;
+      border-bottom: 0.45pt solid #e5ddd4;
+      padding-bottom: 4.5pt;
+      margin-bottom: 7.5pt;
+      vertical-align: bottom;
+    }
+    @bottom-center {
+      content: "— " counter(page) " —";
+      font-family: "SHS-CN", "Source Han Serif CN", "Noto Serif CJK SC", serif;
+      font-size: 9pt;
+      color: #8f857b;
+      padding-top: 5pt;
+      vertical-align: top;
+    }
+  }
+
+  @page :first {
+    margin-top: 18mm;
+    @top-left { content: none; border-bottom: none; }
+    @top-center { content: none; border-bottom: none; }
+    @top-right { content: none; border-bottom: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #26221e;
+    font-family: "SHS-CN", "Source Han Serif CN", "Noto Serif CJK SC", serif;
+    font-feature-settings: "kern" 1;
+  }
+
+  .doc-header {
+    text-align: center;
+    margin-bottom: 19pt;
+  }
+
+  .doc-title {
+    margin: 0 0 7pt 0;
+    font-family: "SHS-CN", "Source Han Serif CN", "Noto Serif CJK SC", serif;
+    font-size: 24pt;
+    font-weight: 700;
+    color: #24201c;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+  }
+
+  .doc-subtitle {
+    font-family: "SHS-CN", "Source Han Serif CN", "Noto Serif CJK SC", serif;
+    font-size: 10.5pt;
+    font-weight: 500;
+    color: #8c3b2b;
+    letter-spacing: 0.48em;
+    padding-left: 0.48em;
+    margin-bottom: 11pt;
+  }
+
+  .single-rule {
+    border-top: 0.85pt solid #8c3b2b;
+    width: 100%;
+    height: 0;
+  }
+
+  .pair {
+    margin: 0;
+  }
+
+  .tibetan-wrap {
+    background: #fbf8f4;
+    border-top: 0.5pt solid #e4d8cc;
+    border-bottom: 0.5pt solid #e4d8cc;
+    padding: 8pt 11.5pt 8.5pt 11.5pt;
+    margin: 0 0 9pt 0;
+  }
+
+  .tibetan {
+    font-family: "Qomo-Uchen", "Qomolangma-UchenSarchung", "SHS-CN", serif;
+    font-size: {{TIBETAN_SIZE}};
+    line-height: {{TIBETAN_LH}};
+    color: #4b342a;
+    margin: 0;
+    text-align: left;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .zh-inline {
+    font-family: "SHS-CN", "Source Han Serif CN", "Noto Serif CJK SC", serif;
+    font-size: 12.6pt;
+    letter-spacing: 0.04em;
+    color: #4b342a;
+    vertical-align: 0.5pt;
+  }
+
+  .chinese {
+    font-family: "SHS-CN", "Source Han Serif CN", "Noto Serif CJK SC", serif;
+    font-size: {{CHINESE_SIZE}};
+    font-weight: 400;
+    line-height: {{CHINESE_LH}};
+    letter-spacing: {{CHINESE_LS}};
+    color: #221e1a;
+    text-align: justify;
+    text-indent: 2em;
+    margin: 0;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .p-fn-head {
+    break-after: page;
+    text-align-last: justify;
+  }
+
+  .p-fn-cont {
+    text-indent: 0;
+  }
+
+  .fn-call {
+    font-size: 8.8pt;
+    font-weight: 500;
+    color: #8c3b2b;
+    margin-left: 1.5pt;
+    letter-spacing: 0;
+    line-height: 0;
+  }
+
+  .pair-sep {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7pt;
+    margin: 10pt 0 10pt 0;
+    break-before: avoid;
+  }
+
+  .sep-line {
+    display: inline-block;
+    width: 24pt;
+    height: 0.45pt;
+    background: #e2d8ce;
+  }
+
+  .sep-dot {
+    font-size: 10pt;
+    color: #b88a7d;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+  <header class="doc-header">
+    <h1 class="doc-title">{{TITLE}}</h1>
+    <div class="doc-subtitle">{{SUBTITLE}}</div>
+    <div class="single-rule"></div>
+  </header>
+  <main>
+{{PAIRS_HTML}}
+  </main>
+</body>
+</html>

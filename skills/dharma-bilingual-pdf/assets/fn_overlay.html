@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+{{FONT_FACES}}
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 210mm;
+    height: 297mm;
+    background: transparent;
+    position: relative;
+  }
+  .bottom-fn {
+    position: absolute;
+    left: {{MARGIN_X}};
+    right: {{MARGIN_X}};
+    bottom: {{MARGIN_Y}};
+    padding-top: 4.5pt;
+    border-top: 0.5pt solid #c9beb2;
+    font-family: "SHS-CN", "Source Han Serif CN", "Noto Serif CJK SC", serif;
+    font-size: 8.1pt;
+    line-height: 1.45;
+    letter-spacing: 0.015em;
+    color: #5c534b;
+    text-align: left;
+  }
+  .fn-item {
+    margin: 0;
+  }
+  .fn-item + .fn-item {
+    margin-top: 2pt;
+  }
+  .fn-num {
+    color: #8c3b2b;
+    font-weight: 500;
+    margin-right: 3pt;
+  }
+</style>
+</head>
+<body>
+  <div class="bottom-fn">
+{{FOOTNOTE_ITEMS}}
+  </div>
+</body>
+</html>
