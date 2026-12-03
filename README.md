@@ -1,6 +1,6 @@
 # Dharma Skills（佛法课程备课、带修与伴读套件）
 
-> 当前版本：**V1.2**（`v1.2.0`）
+> 当前版本：**V1.2.1**（`v1.2.1`）
 
 一套用于佛法法本伴读、课程备课、观修引导、PPT 配图、功课排版与录音稿校对的 Agent Skills，适用于 **Antigravity / Codex / Claude Code / Cursor** 等支持 Agent Skills 标准的工具；其中的纯文本类 Skill 也可直接复制为 **Gemini Gems** 供手机端使用。
 
@@ -16,7 +16,7 @@
 | `dharma-class-meditation` | `v1.0` | 观修思维导图文字、整体讲解稿与逐步带修引导文撰写 | ✅ 完美适配 |
 | `dharma-class-image-prompts` | `v1.0` | 佛法课程 PPT 画面设计与 AI 绘图提示词生成 | ✅ 完美适配 |
 | `dharma-class-homework` | `v1.0` | 课前功课 / 课后作业固定版式排版并渲染为一页 A4 PDF | ❌ 依赖本地脚本渲染 PDF |
-| `dharma-bilingual-pdf` | `v0.1` | **藏汉上下对照排版**：将藏汉对照开示/讲记排成 A4 竖排可打印 PDF（思源宋体 CN 15pt + 珠穆朗玛体 13.6pt、同页页底译注、孤行/寡行/孤字成行自动体检） | ❌ 依赖本地 Chrome 与脚本渲染 PDF |
+| `dharma-bilingual-pdf` | `v0.1.1` | **藏汉上下对照排版**：将藏汉对照开示/讲记排成 A4 竖排可打印 PDF（思源宋体 CN 15pt + 珠穆朗玛体 13.6pt、同页页底译注、孤行/寡行/孤字成行与页底留白毫米数自动体检） | ❌ 依赖本地 Chrome 与脚本渲染 PDF |
 | `dharma-transcript-proofread` | `v1.0` | 佛法课程 ASR 语音转文字稿校对（含通用大德/术语/仪轨参考词库） | ✅ 完美适配 |
 
 ---

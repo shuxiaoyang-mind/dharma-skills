@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-藏汉上下对照 PDF 排版与体检脚本（dharma-bilingual-pdf v0.1）
+藏汉上下对照 PDF 排版与体检脚本（dharma-bilingual-pdf v0.1.1）
 
 用法示例：
   python3 build_bilingual_pdf.py \
     --input 三主要道空性正见开示_藏汉对照.md \
     --output 三主要道空性正见开示_藏汉对照.pdf \
     --title "《三主要道》空性正见开示" \
-    --subtitle "藏汉对照" \
-    --fn-split "1:中观自续"
+    --subtitle "藏汉对照"
 """
 
 import argparse
@@ -174,7 +173,23 @@ def render_chrome_pdf(chrome: str, html_path: Path, pdf_path: Path) -> None:
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
 
 
-def audit_pdf(pdf_path: Path, pairs: list[tuple[str, str]], footnotes: dict[str, str]) -> None:
+def parse_mm(value: str) -> float:
+    m = re.match(r"^\s*([0-9.]+)\s*mm\s*$", value)
+    if m:
+        return float(m.group(1))
+    m_pt = re.match(r"^\s*([0-9.]+)\s*pt\s*$", value)
+    if m_pt:
+        return float(m_pt.group(1)) * 25.4 / 72.0
+    return 19.0
+
+
+def audit_pdf(
+    pdf_path: Path,
+    pairs: list[tuple[str, str]],
+    footnotes: dict[str, str],
+    margin_y: str = "19.0mm",
+    max_gap_mm: float = 13.0,
+) -> None:
     try:
         from pypdf import PdfReader
     except ImportError:
@@ -182,7 +197,12 @@ def audit_pdf(pdf_path: Path, pairs: list[tuple[str, str]], footnotes: dict[str,
         return
 
     reader = PdfReader(str(pdf_path))
-    print(f"\n=== PDF 排版体检：{pdf_path.name}（共 {len(reader.pages)} 页）===")
+    total_pages = len(reader.pages)
+    page_h = float(reader.pages[0].mediabox.height) if total_pages else 841.89
+    pt_to_mm = 25.4 / 72.0
+    margin_y_mm = parse_mm(margin_y)
+
+    print(f"\n=== PDF 排版体检：{pdf_path.name}（共 {total_pages} 页）===")
     warnings = []
     fn_pages: dict[str, list[int]] = {k: [] for k in footnotes}
 
@@ -222,7 +242,28 @@ def audit_pdf(pdf_path: Path, pairs: list[tuple[str, str]], footnotes: dict[str,
             if f"[{k}]" in full_text:
                 fn_pages[k].append(i)
 
-        print(f"  P{i:2d} ({len(lines):2d}行) | 首: {top_line[:24]} | 末: {bot_line[:24]} | 短行: {shorts}")
+        # 精确测量版心底留白（高于下页边距 margin_y 的空白毫米数）
+        ys = []
+        def visitor(text, cm, tm, font_dict, font_size):
+            t = text.strip()
+            if not t:
+                return
+            y = cm[1] * tm[4] + cm[3] * tm[5] + cm[5]
+            if (margin_y_mm - 1.5) / pt_to_mm < y < page_h - 54:
+                ys.append(y)
+
+        page.extract_text(visitor_text=visitor)
+        gap_mm = round(min(ys) * pt_to_mm - margin_y_mm, 1) if ys else 99.9
+        if i < total_pages and gap_mm > max_gap_mm:
+            warnings.append(
+                f"第 {i} 页底留白偏大（+{gap_mm:.1f}mm > {max_gap_mm:.1f}mm），"
+                "建议锁死横向字距后微调 --chinese-lh / --tibetan-lh / --margin-y"
+            )
+
+        print(
+            f"  P{i:2d} ({len(lines):2d}行 | 底空+{gap_mm:4.1f}mm) | "
+            f"首: {top_line[:20]} | 末: {bot_line[:20]} | 短行: {shorts}"
+        )
 
     if footnotes:
         print("  脚注页码分布:", fn_pages)
@@ -231,22 +272,24 @@ def audit_pdf(pdf_path: Path, pairs: list[tuple[str, str]], footnotes: dict[str,
         for w in warnings:
             print("  -", w)
     else:
-        print("\n✅ 自动体检通过：无孤字成行、无落单分隔符。请继续逐页目检视觉间距与断页效果。")
+        print("\n✅ 自动体检通过：无孤字成行、无落单分隔符、非末页底留白均衡。请继续逐页目检视觉效果。")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="藏汉上下对照 PDF 排版工具（v0.1）")
+    parser = argparse.ArgumentParser(description="藏汉上下对照 PDF 排版工具（v0.1.1）")
     parser.add_argument("--input", required=True, help="输入的藏汉对照 Markdown 文件路径")
     parser.add_argument("--output", required=True, help="输出 PDF 路径")
     parser.add_argument("--title", default=None, help="主标题（默认读取 MD 一级标题）")
     parser.add_argument("--subtitle", default="藏汉对照", help="副标题与页眉右侧文字（默认：藏汉对照）")
     parser.add_argument("--chinese-size", default="15pt", help="汉文字号（默认：15pt）")
-    parser.add_argument("--chinese-lh", default="1.77", help="汉文行高（默认：1.77）")
+    parser.add_argument("--chinese-lh", default="1.80", help="汉文行高（默认：1.80）")
     parser.add_argument("--chinese-ls", default="0.058em", help="汉文字距（默认：0.058em）")
     parser.add_argument("--tibetan-size", default="13.6pt", help="藏文字号（默认：13.6pt）")
-    parser.add_argument("--tibetan-lh", default="2.04", help="藏文行高（默认：2.04）")
+    parser.add_argument("--tibetan-lh", default="2.06", help="藏文行高（默认：2.06）")
     parser.add_argument("--margin-x", default="18.5mm", help="左右页边距（默认：18.5mm）")
-    parser.add_argument("--margin-y", default="19.5mm", help="上下页边距（默认：19.5mm）")
+    parser.add_argument("--margin-y", default="19.0mm", help="上下页边距（默认：19.0mm）")
+    parser.add_argument("--sep-margin", default="10pt", help="段间分隔符上下间距（默认：10pt）")
+    parser.add_argument("--max-gap-mm", type=float, default=13.0, help="非末页底留白告警阈值 mm（默认：13.0）")
     parser.add_argument(
         "--fn-split",
         action="append",
@@ -340,6 +383,7 @@ def main() -> None:
         .replace("{{CHINESE_SIZE}}", args.chinese_size)
         .replace("{{CHINESE_LH}}", args.chinese_lh)
         .replace("{{CHINESE_LS}}", args.chinese_ls)
+        .replace("{{SEP_MARGIN}}", args.sep_margin)
         .replace("{{TITLE}}", html.escape(title))
         .replace("{{PAIRS_HTML}}", "\n".join(pairs_html_parts))
     )
@@ -408,7 +452,7 @@ def main() -> None:
             shutil.copy2(main_pdf, out_pdf)
 
     print(f"✅ 已生成 PDF：{out_pdf}（藏汉共 {len(pairs)} 段，原文逐字校验通过）")
-    audit_pdf(out_pdf, pairs, footnotes)
+    audit_pdf(out_pdf, pairs, footnotes, margin_y=args.margin_y, max_gap_mm=args.max_gap_mm)
 
 
 if __name__ == "__main__":
