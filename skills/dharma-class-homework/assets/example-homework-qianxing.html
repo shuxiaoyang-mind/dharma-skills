@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>普贤上师言教·第2课 课前功课</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #2a2622;
+    --muted: #7a7068;
+    --accent: #8c3b2b;
+    --accent-soft: #f5ece6;
+    --line: #e4dbd2;
+    --paper: #fffdfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body {
+    font-family: "Source Han Serif CN", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+    color: var(--ink);
+    font-size: 12.5pt;
+    line-height: 1.88;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 22mm 22mm 16mm;
+    position: relative;
+  }
+
+  /* 页眉 */
+  .title {
+    font-weight: 700;
+    font-size: 24pt;
+    letter-spacing: 0.06em;
+    text-align: center;
+    line-height: 1.3;
+    padding-bottom: 5mm;
+    border-bottom: 1.2pt solid var(--accent);
+  }
+  .title-rule {
+    height: 0;
+    border-bottom: 0.4pt solid var(--accent);
+    margin-top: 1.2mm;
+    margin-bottom: 10mm;
+  }
+
+  /* 本课目标 */
+  .goal-box {
+    display: flex;
+    align-items: baseline;
+    gap: 4mm;
+    padding: 4.5mm 5.5mm;
+    margin-bottom: 11mm;
+    background: var(--accent-soft);
+    border-left: 2.5pt solid var(--accent);
+    border-radius: 0 2mm 2mm 0;
+  }
+  .goal-label {
+    flex: 0 0 auto;
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    padding: 0.4mm 2.5mm;
+    border: 0.8pt solid var(--accent);
+    border-radius: 1.2mm;
+    line-height: 1.45;
+  }
+  .goal-text {
+    flex: 1;
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  /* 大项 */
+  .item { display: flex; gap: 5mm; margin-bottom: 11mm; }
+  .item:last-child { margin-bottom: 0; }
+  .item-no {
+    flex: 0 0 9mm; height: 9mm; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-weight: 700; font-size: 12pt;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 0.8mm;
+  }
+  .item-body { flex: 1; }
+  .lead { font-weight: 700; font-size: 13pt; }
+  .sub-lead {
+    display: block;
+    margin-top: 2mm;
+    font-size: 12pt;
+    color: var(--ink);
+  }
+  .muted { color: var(--muted); font-size: 11.2pt; }
+
+  .quote {
+    display: block;
+    margin: 3mm 0 0;
+    padding: 3.5mm 4.8mm;
+    background: var(--accent-soft);
+    border-left: 2pt solid var(--accent);
+    border-radius: 0 2mm 2mm 0;
+    font-size: 11.6pt;
+    line-height: 1.82;
+  }
+  .quote .label {
+    display: inline-block;
+    min-width: 2.4em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-right: 1.5mm;
+  }
+  .quote .row {
+    display: flex;
+    align-items: baseline;
+  }
+  .quote .row + .row { margin-top: 1.4mm; }
+  .quote .val { flex: 1; }
+
+  /* 子项（空心圆圈） */
+  ol.qs { list-style: none; margin-top: 3.5mm; counter-reset: q; }
+  ol.qs > li {
+    counter-increment: q;
+    position: relative;
+    padding: 4mm 0 5mm 10mm;
+    border-bottom: 0.5pt dashed var(--line);
+    break-inside: avoid;
+    text-wrap: pretty;
+  }
+  ol.qs > li:last-child { border-bottom: none; padding-bottom: 0; }
+  ol.qs > li::before {
+    content: counter(q);
+    position: absolute; left: 0; top: 4.2mm;
+    width: 6.5mm; height: 6.5mm; line-height: 6.5mm;
+    text-align: center;
+    border: 0.8pt solid var(--accent); border-radius: 50%;
+    color: var(--accent); font-weight: 700; font-size: 9.5pt;
+    margin-top: 0.9mm;
+  }
+  .book-title { font-weight: 700; }
+
+  ol.sub { list-style: none; counter-reset: s; margin-top: 2.5mm; }
+  ol.sub > li {
+    counter-increment: s;
+    padding: 2mm 0 2mm 6.5mm;
+    position: relative;
+    font-size: 12pt;
+    line-height: 1.82;
+  }
+  .sub-meta {
+    display: block;
+    margin-top: 0.8mm;
+    font-size: 11.4pt;
+    color: #4a433d;
+  }
+  ol.sub > li::before {
+    content: counter(s) ".";
+    position: absolute; left: 0.5mm; top: 2mm;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .page-tag {
+    display: inline-block;
+    font-size: 10.2pt;
+    line-height: 1.5;
+    padding: 0.2mm 2.2mm;
+    margin-left: 1.5mm;
+    border-radius: 1mm;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    vertical-align: 0.5pt;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="title">普贤上师言教·第2课 课前功课</div>
+  <div class="title-rule"></div>
+
+  <div class="goal-box">
+    <span class="goal-label">本课目标</span>
+    <span class="goal-text">掌握发起菩提心的方法，发起菩提心。</span>
+  </div>
+
+  <div class="item">
+    <div class="item-no">1</div>
+    <div class="item-body">
+      <span class="lead">必读内容</span>
+      <span class="sub-lead">阅读《大圆满前行引导文》<span class="muted">（闻法方式 · 丙一、广大意乐菩提心之发心）</span></span>
+      <span class="quote">
+        <div class="row"><span class="label">自</span><span class="val">“丙一、广大意乐菩提心之发心：我们应该这样想……”</span></div>
+        <div class="row"><span class="label">至</span><span class="val">“……甚至口念一遍观音心咒都应当以菩提心摄持，这一点十分重要。”</span></div>
+        <div class="row"><span class="label">页码</span><span class="val">电子版第 65–67 页</span></div>
+      </span>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-no">2</div>
+    <div class="item-body">
+      <span class="lead">辅助阅读</span>
+      <ol class="qs">
+        <li>
+          <span class="book-title">《前行备忘录》</span><span class="muted">（共同外前行 · 一 暇满难得 · 闻法方式发心与三殊胜）</span>
+          <span class="quote">
+            <div class="row"><span class="label">自</span><span class="val">“第一暇满难得，包括闻法方式和真正暇满难得引导。”</span></div>
+            <div class="row"><span class="label">至</span><span class="val">“……三殊胜是显密共同所观修的法。”</span></div>
+            <div class="row"><span class="label">页码</span><span class="val">电子版第 166–187 页</span></div>
+          </span>
+        </li>
+        <li>
+          <span class="book-title">参考讲记</span>
+          <ol class="sub">
+            <li>
+              <span class="book-title">益西彭措堪布《普贤上师言教讲记（一）·听闻轨理》</span><span class="page-tag">第 72–82 页</span>
+              <span class="sub-meta">丁一、等起 · 戊一、广大意乐菩提心之等起（至“戊二、广大方便秘密真言之等起”之前）</span>
+            </li>
+            <li>
+              <span class="book-title">索达吉堪布《大圆满前行讲解（2008年版）》</span><span class="page-tag">第 90–109 页</span>
+              <span class="sub-meta">第 3 课</span>
+            </li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
